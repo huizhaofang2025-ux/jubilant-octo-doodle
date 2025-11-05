@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="section">
+    <h2>合同管理</h2>
+    <div class="layout">
+      <form method="post" class="form">
+        <h3>新增合同</h3>
+        <label>房屋
+          <select name="house_id" required>
+            <option value="">请选择房屋</option>
+            {% for house in houses %}
+              <option value="{{ house.id }}">{{ house.name }}（{{ house.status }}）</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>租客
+          <select name="tenant_id" required>
+            <option value="">请选择租客</option>
+            {% for tenant in tenants %}
+              <option value="{{ tenant.id }}">{{ tenant.name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>开始日期
+          <input type="date" name="start_date" required />
+        </label>
+        <label>结束日期
+          <input type="date" name="end_date" required />
+        </label>
+        <label>月租金（元）
+          <input type="number" name="monthly_rent" step="0.01" min="0" required />
+        </label>
+        <button type="submit">保存</button>
+      </form>
+
+      <div class="table-wrapper">
+        <h3>合同列表</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>合同编号</th>
+              <th>房屋</th>
+              <th>租客</th>
+              <th>起止日期</th>
+              <th>月租金（元）</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for contract in contracts %}
+              <tr>
+                <td>{{ contract.id }}</td>
+                <td>{{ contract.house.name }}</td>
+                <td>{{ contract.tenant.name }}</td>
+                <td>{{ contract.start_date }} 至 {{ contract.end_date }}</td>
+                <td>{{ '%.2f' | format(contract.monthly_rent) }}</td>
+                <td>
+                  <form method="post" action="{{ url_for('main.delete_contract', contract_id=contract.id) }}" onsubmit="return confirm('确认删除该合同？');">
+                    <button type="submit">删除</button>
+                  </form>
+                </td>
+              </tr>
+            {% else %}
+              <tr>
+                <td colspan="6" class="empty">暂无数据</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+{% endblock %}

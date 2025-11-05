@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="section">
+    <h2>租客管理</h2>
+    <div class="layout">
+      <form method="post" class="form">
+        <h3>新增租客</h3>
+        <label>姓名
+          <input type="text" name="name" required />
+        </label>
+        <label>联系电话
+          <input type="tel" name="phone" required />
+        </label>
+        <label>身份证号
+          <input type="text" name="id_number" required />
+        </label>
+        <button type="submit">保存</button>
+      </form>
+
+      <div class="table-wrapper">
+        <h3>租客列表</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>姓名</th>
+              <th>电话</th>
+              <th>身份证号</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for tenant in tenants %}
+              <tr>
+                <td>{{ tenant.name }}</td>
+                <td>{{ tenant.phone }}</td>
+                <td>{{ tenant.id_number }}</td>
+                <td>
+                  <form method="post" action="{{ url_for('main.delete_tenant', tenant_id=tenant.id) }}" onsubmit="return confirm('确认删除该租客？');">
+                    <button type="submit">删除</button>
+                  </form>
+                </td>
+              </tr>
+            {% else %}
+              <tr>
+                <td colspan="4" class="empty">暂无数据</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+{% endblock %}
