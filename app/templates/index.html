@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="dashboard">
+    <h2>系统概览</h2>
+    <div class="cards">
+      <div class="card">
+        <span class="card-title">房屋数量</span>
+        <strong class="card-value">{{ house_count }}</strong>
+      </div>
+      <div class="card">
+        <span class="card-title">租客数量</span>
+        <strong class="card-value">{{ tenant_count }}</strong>
+      </div>
+      <div class="card">
+        <span class="card-title">合同数量</span>
+        <strong class="card-value">{{ contract_count }}</strong>
+      </div>
+    </div>
+    <p class="tips">使用顶部导航进入各模块进行详细管理。</p>
+  </section>
+{% endblock %}

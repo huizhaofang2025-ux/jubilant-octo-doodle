@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="section">
+    <h2>房屋管理</h2>
+    <div class="layout">
+      <form method="post" class="form">
+        <h3>新增房屋</h3>
+        <label>房屋名称
+          <input type="text" name="name" required />
+        </label>
+        <label>详细地址
+          <input type="text" name="address" required />
+        </label>
+        <label>建筑面积（㎡）
+          <input type="number" name="area" step="0.01" min="0" required />
+        </label>
+        <label>月租金（元）
+          <input type="number" name="monthly_rent" step="0.01" min="0" required />
+        </label>
+        <label>状态
+          <select name="status">
+            <option value="空置">空置</option>
+            <option value="已出租">已出租</option>
+            <option value="维护中">维护中</option>
+          </select>
+        </label>
+        <button type="submit">保存</button>
+      </form>
+
+      <div class="table-wrapper">
+        <h3>房屋列表</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>名称</th>
+              <th>地址</th>
+              <th>面积（㎡）</th>
+              <th>月租金（元）</th>
+              <th>状态</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for house in houses %}
+              <tr>
+                <td>{{ house.name }}</td>
+                <td>{{ house.address }}</td>
+                <td>{{ '%.2f' | format(house.area) }}</td>
+                <td>{{ '%.2f' | format(house.monthly_rent) }}</td>
+                <td>{{ house.status }}</td>
+                <td>
+                  <form method="post" action="{{ url_for('main.delete_house', house_id=house.id) }}" onsubmit="return confirm('确认删除该房屋？');">
+                    <button type="submit">删除</button>
+                  </form>
+                </td>
+              </tr>
+            {% else %}
+              <tr>
+                <td colspan="6" class="empty">暂无数据</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+{% endblock %}
